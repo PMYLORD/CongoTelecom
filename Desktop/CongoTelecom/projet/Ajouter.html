@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CongoTélécom – Ajouter un Abonné</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+    <style>
+
+      /* ── Arrière-plan sombre + logo flouté pleine page ── */
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: #001a4d;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Filigrane : logo centré, transparent et flouté */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background-image: url("icone.png");
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: 70%;
+        opacity: 0.08;
+        filter: blur(3px);
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      body > * { position: relative; z-index: 1; }
+
+      /* ── Navbar ── */
+      .navbar-custom {
+        background-color: rgba(0, 48, 135, 0.92);
+        padding: 10px 20px;
+        backdrop-filter: blur(6px);
+      }
+      .navbar-custom .logo-img {
+        width: 60px; height: 60px;
+        object-fit: contain; border-radius: 50%;
+      }
+      .navbar-custom .brand-name {
+        color: #fff; font-size: 1.3rem;
+        font-weight: 600; margin-left: 10px;
+        text-decoration: none;
+      }
+
+      /* ── Centrage de la carte ── */
+      .page-wrapper {
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 16px;
+      }
+
+      /* ── Carte formulaire ── */
+      .form-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 16px;
+        box-shadow: 0 8px 40px rgba(0,0,0,0.30);
+        padding: 40px 36px;
+        width: 100%; max-width: 520px;
+      }
+      .form-card .card-title {
+        font-size: 1.5rem; font-weight: 700;
+        color: #003087; margin-bottom: 4px;
+      }
+      .form-card .card-subtitle {
+        font-size: 0.88rem; color: #6c757d;
+        margin-bottom: 28px;
+      }
+
+      /* ── Icônes des champs ── */
+      .input-group-text {
+        background-color: #003087;
+        color: #fff; border: none;
+        border-radius: 8px 0 0 8px;
+      }
+      .form-control {
+        border-radius: 0 8px 8px 0;
+      }
+      .form-control:focus {
+        border-color: #003087;
+        box-shadow: 0 0 0 3px rgba(0,48,135,0.15);
+      }
+      .mb-form { margin-bottom: 18px; }
+
+      /* ── Bouton ── */
+      .btn-ajouter {
+        background-color: #003087; color: #fff;
+        border: none; width: 100%; padding: 12px;
+        font-size: 1rem; font-weight: 600;
+        border-radius: 8px; margin-top: 8px;
+        transition: background 0.2s;
+      }
+      .btn-ajouter:hover { background-color: #00205f; color: #fff; }
+
+      /* ── Lien retour ── */
+      .back-link {
+        display: block; text-align: center;
+        margin-top: 16px; font-size: 0.88rem;
+        color: #6c757d; text-decoration: none;
+      }
+      .back-link:hover { color: #003087; text-decoration: underline; }
+
+      /* ── Nom / Prénom côte à côte ── */
+      .row-fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      @media (max-width: 480px) {
+        .row-fields { grid-template-columns: 1fr; }
+        .form-card { padding: 28px 20px; }
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-custom d-flex align-items-center">
+      <a href="index.html" class="d-flex align-items-center text-decoration-none">
+        <img src="icone.png" alt="Logo" class="logo-img">
+        <span class="brand-name">CongoTélécom</span>
+      </a>
+    </nav>
+
+    <!-- FORMULAIRE -->
+    <div class="page-wrapper">
+      <div class="form-card">
+
+        <div class="card-title">Ajouter un Abonné</div>
+        <div class="card-subtitle">Remplissez les informations de l'abonné ci-dessous.</div>
+
+        <form action="traitement_abonne.php" method="POST">
+
+          <!-- Nom + Prénom -->
+          <div class="row-fields mb-form">
+            <div>
+              <label for="nom" class="form-label">Nom</label>
+              <div class="input-group">
+                <span class="input-group-text">N</span>
+                <input type="text" class="form-control" id="nom"
+                       name="nom" placeholder="Ex : Mouamba" required>
+              </div>
+            </div>
+            <div>
+              <label for="prenom" class="form-label">Prénom</label>
+              <div class="input-group">
+                <span class="input-group-text">P</span>
+                <input type="text" class="form-control" id="prenom"
+                       name="prenom" placeholder="Ex : Jean-Pierre" required>
+              </div>
+            </div>
+          </div>
+
+          <!-- Adresse -->
+          <div class="mb-form">
+            <label for="adresse" class="form-label">Adresse</label>
+            <div class="input-group">
+              <span class="input-group-text">⌂</span>
+              <input type="text" class="form-control" id="adresse"
+                     name="adresse" placeholder="Ex : Quartier Moungali, Brazzaville" required>
+            </div>
+          </div>
+
+          <!-- Téléphone -->
+          <div class="mb-form">
+            <label for="phone" class="form-label">Téléphone</label>
+            <div class="input-group">
+              <span class="input-group-text">☎</span>
+              <input type="tel" class="form-control" id="phone"
+                     name="phone" placeholder="Ex : +242 06 000 0000" required>
+            </div>
+          </div>
+
+          <!-- E-mail -->
+          <div class="mb-form">
+            <label for="email" class="form-label">E-mail</label>
+            <div class="input-group">
+              <span class="input-group-text">@</span>
+              <input type="email" class="form-control" id="email"
+                     name="email" placeholder="Ex : jean.mouamba@email.com" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-ajouter">
+            Enregistrer l'abonné
+          </button>
+
+        </form>
+
+        <a href="index.html" class="back-link">← Retour à l'accueil</a>
+      </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

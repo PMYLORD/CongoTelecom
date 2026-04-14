@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CongoTélécom – Payer une Facture</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+    <style>
+      /* ── Barre de navigation ── */
+      .navbar-custom {
+        background-color: #003087;
+        padding: 10px 20px;
+      }
+      .navbar-custom .logo-img {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+        border-radius: 50%;
+      }
+      .navbar-custom .brand-name {
+        color: #ffffff;
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-left: 10px;
+        text-decoration: none;
+      }
+
+      /* ── Page centrée verticalement ── */
+      .page-wrapper {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 16px;
+      }
+
+      /* ── Carte du formulaire ── */
+      .form-card {
+        background: #ffffff;
+        border-radius: 14px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+        padding: 40px 36px;
+        width: 100%;
+        max-width: 440px;
+      }
+      .form-card .card-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #003087;
+        margin-bottom: 6px;
+      }
+      .form-card .card-subtitle {
+        font-size: 0.9rem;
+        color: #6c757d;
+        margin-bottom: 28px;
+      }
+
+      /* ── Bouton payer ── */
+      .btn-payer {
+        background-color: #003087;
+        color: #ffffff;
+        border: none;
+        width: 100%;
+        padding: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        margin-top: 10px;
+        transition: background 0.2s;
+      }
+      .btn-payer:hover {
+        background-color: #00205f;
+        color: #ffffff;
+      }
+
+      /* ── Lien retour ── */
+      .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 16px;
+        font-size: 0.88rem;
+        color: #6c757d;
+        text-decoration: none;
+      }
+      .back-link:hover {
+        color: #003087;
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+
+  <body style="background-color: #f0f4f8;">
+
+    <!-- ══════════════════════════════════════
+         BARRE DE NAVIGATION
+    ══════════════════════════════════════ -->
+    <nav class="navbar navbar-custom d-flex align-items-center">
+      <a href="index.html" class="d-flex align-items-center text-decoration-none">
+        <img src="icone.png" alt="Logo CongoTélécom" class="logo-img">
+        <span class="brand-name">CongoTélécom</span>
+      </a>
+    </nav>
+
+
+    <!-- ══════════════════════════════════════
+         FORMULAIRE PAIEMENT DE FACTURE
+         Champs : Matricule + Montant
+    ══════════════════════════════════════ -->
+    <div class="page-wrapper">
+      <div class="form-card">
+
+        <div class="card-title">Payer une Facture</div>
+        <div class="card-subtitle">Entrez votre matricule et le montant à régler.</div>
+
+        <form action="traitement_paiement.php" method="POST">
+
+          <!-- Champ Matricule -->
+          <div class="mb-3">
+            <label for="matricule" class="form-label">Matricule</label>
+            <input type="text" class="form-control" id="matricule"
+                   name="matricule" placeholder="Ex : CT-2024-00123" required>
+            <div class="form-text">Le matricule figure sur votre contrat ou facture.</div>
+          </div>
+
+          <!-- Champ Montant -->
+          <div class="mb-4">
+            <label for="montant" class="form-label">Montant (FCFA)</label>
+            <input type="number" class="form-control" id="montant"
+                   name="montant" placeholder="Ex : 15000" min="1" required>
+          </div>
+
+          <!-- Bouton de soumission -->
+          <button type="submit" class="btn btn-payer">
+            Confirmer le paiement
+          </button>
+
+        </form>
+
+        <!-- Retour accueil -->
+        <a href="index.html" class="back-link">← Retour à l'accueil</a>
+
+      </div>
+    </div>
+
+
+    <!-- Bootstrap JS -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+  </body>
+</html>
